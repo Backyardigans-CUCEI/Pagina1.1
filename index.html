@@ -97,10 +97,10 @@
           <p>La palabra de la ROM avanza hacia Decode y los resultados toman la ruta que marca la unidad de control. El dato escrito vuelve al banco. El nuevo PC vuelve a Fetch.</p>
         </div>
         <figure class="diagram framed">
-          <a href="assets/datapath.png" data-capture data-title="Croquis del datapath MIPS del equipo" aria-label="Ampliar el diagrama del datapath">
-            <img src="assets/datapath.png" width="2384" height="1230" loading="lazy" alt="Conexiones entre Fetch, Decode, Execute, Memory y Write-back. Muestra los buses de 32 bits, los controles y los retornos de dato y PC.">
+          <a href="datapath.png" data-capture data-title="Croquis del datapath MIPS del equipo" aria-label="Ampliar el diagrama del datapath">
+            <img src="datapath.png" width="2384" height="1230" loading="lazy" alt="Conexiones entre Fetch, Decode, Execute, Memory y Write-back. Muestra los buses de 32 bits, los controles y los retornos de dato y PC.">
           </a>
-          <figcaption><span>Entre Decode y Execute viajan <code>dr1</code>, <code>dr2</code> e <code>imm_ext</code> de 32 bits y <code>funct</code> de 6 bits.</span><a href="assets/datapath.png" data-capture data-title="Croquis del datapath MIPS del equipo">Ampliar diagrama</a></figcaption>
+          <figcaption><span>Entre Decode y Execute viajan <code>dr1</code>, <code>dr2</code> e <code>imm_ext</code> de 32 bits y <code>funct</code> de 6 bits.</span><a href="datapath.png" data-capture data-title="Croquis del datapath MIPS del equipo">Ampliar diagrama</a></figcaption>
         </figure>
         <div class="architecture-grid">
           <div>
@@ -166,7 +166,7 @@
         <div class="section-heading spread">
           <div><p class="kicker">Validación</p><h2 id="pruebas-titulo">Qué esperábamos y qué vimos</h2>
           <p>La tabla sigue las 19 instrucciones ejecutadas por el programa. En cada caso se compara el resultado al flanco y se registra el PC antes y después.</p></div>
-          <a class="button button-outline" href="evidencias/validacion.csv" download>Descargar tabla CSV</a>
+          <a class="button button-outline" href="validacion.csv" download>Descargar tabla CSV</a>
         </div>
         <div class="result-ribbon" aria-label="Resultados del programa">
           <p><span>Memoria</span><strong>RAM[1] = 15</strong></p>
@@ -301,21 +301,21 @@
       </div>
       <div class="wave-list">
         <article class="wave-card framed">
-          <div class="wave-copy"><span class="format-label">R</span><h3>La última suma</h3><p>En PC 80, <code>add $s1, $t0, $t7</code> toma 10 y 15. Con <code>RegWrite = 1</code>, se espera escribir 25 en <code>$s1</code>. La onda confirma ese valor y <strong>PC 80 → 84</strong> a los 390 ns.</p><a class="text-link" href="evidencias/onda-r.png" data-capture data-title="Formato R · add">Ampliar forma de onda R</a></div>
-          <a class="wave-image" href="evidencias/onda-r.png" data-capture data-title="Formato R · add"><img src="evidencias/onda-r.png" loading="lazy" alt="Forma de onda de add. La ALU suma 10 y 15, y el registro s1 recibe 25 a 390 ns."></a>
+          <div class="wave-copy"><span class="format-label">R</span><h3>La última suma</h3><p>En PC 80, <code>add $s1, $t0, $t7</code> toma 10 y 15. Con <code>RegWrite = 1</code>, se espera escribir 25 en <code>$s1</code>. La onda confirma ese valor y <strong>PC 80 → 84</strong> a los 390 ns.</p><a class="text-link" href="onda-r.png" data-capture data-title="Formato R · add">Ampliar forma de onda R</a></div>
+          <a class="wave-image" href="onda-r.png" data-capture data-title="Formato R · add"><img src="onda-r.png" loading="lazy" alt="Forma de onda de add. La ALU suma 10 y 15, y el registro s1 recibe 25 a 390 ns."></a>
         </article>
         <article class="wave-card framed">
-          <div class="wave-copy"><span class="format-label">I</span><h3>Guardar y recuperar 15</h3><p><code>sw</code> activa <code>memWrite</code> y guarda 15 en la dirección de byte 4 a los 290 ns. Después <code>lw</code> activa <code>MemRead</code> y <code>MemtoReg</code>. Se esperaba que <code>$s0</code> recibiera 15. La escritura se observa a los <strong>310 ns</strong>.</p><a class="text-link" href="evidencias/onda-i.png" data-capture data-title="Formato I · sw y lw">Ampliar forma de onda I</a></div>
-          <a class="wave-image" href="evidencias/onda-i.png" data-capture data-title="Formato I · sw y lw"><img src="evidencias/onda-i.png" loading="lazy" alt="Formas de onda de sw y lw en la dirección 4. RAM[1] toma el valor 15 y la carga lo guarda en s0."></a>
+          <div class="wave-copy"><span class="format-label">I</span><h3>Guardar y recuperar 15</h3><p><code>sw</code> activa <code>memWrite</code> y guarda 15 en la dirección de byte 4 a los 290 ns. Después <code>lw</code> activa <code>MemRead</code> y <code>MemtoReg</code>. Se esperaba que <code>$s0</code> recibiera 15. La escritura se observa a los <strong>310 ns</strong>.</p><a class="text-link" href="onda-i.png" data-capture data-title="Formato I · sw y lw">Ampliar forma de onda I</a></div>
+          <a class="wave-image" href="onda-i.png" data-capture data-title="Formato I · sw y lw"><img src="onda-i.png" loading="lazy" alt="Formas de onda de sw y lw en la dirección 4. RAM[1] toma el valor 15 y la carga lo guarda en s0."></a>
         </article>
         <article class="wave-card framed">
-          <div class="wave-copy"><span class="format-label">J</span><h3>El salto a la dirección 80</h3><p>En PC 72, el índice 20 forma la dirección de byte 80. <code>Jump</code> selecciona ese destino. Al flanco de 370 ns el PC toma el valor esperado y <strong>se omite PC 76</strong>.</p><a class="text-link" href="evidencias/onda-j.png" data-capture data-title="Formato J · salto a 80">Ampliar forma de onda J</a></div>
-          <a class="wave-image" href="evidencias/onda-j.png" data-capture data-title="Formato J · salto a 80"><img src="evidencias/onda-j.png" loading="lazy" alt="Forma de onda de j. Jump selecciona el destino 80 y el PC cambia a 80 en el flanco de 370 ns."></a>
+          <div class="wave-copy"><span class="format-label">J</span><h3>El salto a la dirección 80</h3><p>En PC 72, el índice 20 forma la dirección de byte 80. <code>Jump</code> selecciona ese destino. Al flanco de 370 ns el PC toma el valor esperado y <strong>se omite PC 76</strong>.</p><a class="text-link" href="onda-j.png" data-capture data-title="Formato J · salto a 80">Ampliar forma de onda J</a></div>
+          <a class="wave-image" href="onda-j.png" data-capture data-title="Formato J · salto a 80"><img src="onda-j.png" loading="lazy" alt="Forma de onda de j. Jump selecciona el destino 80 y el PC cambia a 80 en el flanco de 370 ns."></a>
         </article>
       </div>
       <div class="download-row">
-        <a href="evidencias/datapath-6cc70a3.vcd" download>Descargar VCD</a>
-        <a href="evidencias/transcript-icarus.txt">Leer salida de Icarus</a>
+        <a href="datapath-6cc70a3.vcd" download>Descargar VCD</a>
+        <a href="transcript-icarus.txt">Leer salida de Icarus</a>
       </div>
       <div class="gallery-header">
         <div><h3>Capturas originales de ModelSim</h3><p>Incluyen la prueba integrada, las pruebas por módulo y el diagnóstico de Decode. Puedes ampliar cualquier captura.</p></div>
@@ -323,71 +323,71 @@
       </div>
       <div class="gallery-grid">
 <article class="gallery-card" data-galeria="integrada">
-        <a class="capture-thumb" href="evidencias/capturas/integrada-01.png" data-capture data-title="Último add y PC final">
-          <img src="evidencias/miniaturas/integrada-01.webp" loading="lazy" alt="Captura ModelSim de Integrada">
+        <a class="capture-thumb" href="integrada-01.png" data-capture data-title="Último add y PC final">
+          <img src="integrada-01.webp" loading="lazy" alt="Captura ModelSim de Integrada">
           <span>Ampliar captura</span>
         </a>
         <div class="gallery-copy"><span class="label-small">Integrada · 9 capturas</span>
         <h4>Último add y PC final</h4><p>Alrededor de 390 ns se confirma la suma de 10 + 15 y el PC pasa de 80 a 84.</p>
-<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="evidencias/capturas/integrada-02.png" data-capture data-title="Integrada · Vista 2"><img src="evidencias/miniaturas/integrada-02.webp" loading="lazy" alt="">Vista 2</a> <a href="evidencias/capturas/integrada-03.png" data-capture data-title="Integrada · Vista 3"><img src="evidencias/miniaturas/integrada-03.webp" loading="lazy" alt="">Vista 3</a> <a href="evidencias/capturas/integrada-04.png" data-capture data-title="Integrada · Vista 4"><img src="evidencias/miniaturas/integrada-04.webp" loading="lazy" alt="">Vista 4</a> <a href="evidencias/capturas/integrada-05.png" data-capture data-title="Integrada · Vista 5"><img src="evidencias/miniaturas/integrada-05.webp" loading="lazy" alt="">Vista 5</a> <a href="evidencias/capturas/integrada-06.png" data-capture data-title="Integrada · Vista 6"><img src="evidencias/miniaturas/integrada-06.webp" loading="lazy" alt="">Vista 6</a> <a href="evidencias/capturas/integrada-07.png" data-capture data-title="Integrada · Vista 7"><img src="evidencias/miniaturas/integrada-07.webp" loading="lazy" alt="">Vista 7</a> <a href="evidencias/capturas/integrada-08.png" data-capture data-title="Integrada · Vista 8"><img src="evidencias/miniaturas/integrada-08.webp" loading="lazy" alt="">Vista 8</a> <a href="evidencias/capturas/integrada-09.png" data-capture data-title="Integrada · Vista 9"><img src="evidencias/miniaturas/integrada-09.webp" loading="lazy" alt="">Vista 9</a></div></details>
+<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="integrada-02.png" data-capture data-title="Integrada · Vista 2"><img src="integrada-02.webp" loading="lazy" alt="">Vista 2</a> <a href="integrada-03.png" data-capture data-title="Integrada · Vista 3"><img src="integrada-03.webp" loading="lazy" alt="">Vista 3</a> <a href="integrada-04.png" data-capture data-title="Integrada · Vista 4"><img src="integrada-04.webp" loading="lazy" alt="">Vista 4</a> <a href="integrada-05.png" data-capture data-title="Integrada · Vista 5"><img src="integrada-05.webp" loading="lazy" alt="">Vista 5</a> <a href="integrada-06.png" data-capture data-title="Integrada · Vista 6"><img src="integrada-06.webp" loading="lazy" alt="">Vista 6</a> <a href="integrada-07.png" data-capture data-title="Integrada · Vista 7"><img src="integrada-07.webp" loading="lazy" alt="">Vista 7</a> <a href="integrada-08.png" data-capture data-title="Integrada · Vista 8"><img src="integrada-08.webp" loading="lazy" alt="">Vista 8</a> <a href="integrada-09.png" data-capture data-title="Integrada · Vista 9"><img src="integrada-09.webp" loading="lazy" alt="">Vista 9</a></div></details>
 </div></article>
 <article class="gallery-card" data-galeria="alu">
-        <a class="capture-thumb" href="evidencias/capturas/alu-01.png" data-capture data-title="Comparación con signo">
-          <img src="evidencias/miniaturas/alu-01.webp" loading="lazy" alt="Captura ModelSim de ALU">
+        <a class="capture-thumb" href="alu-01.png" data-capture data-title="Comparación con signo">
+          <img src="alu-01.webp" loading="lazy" alt="Captura ModelSim de ALU">
           <span>Ampliar captura</span>
         </a>
         <div class="gallery-copy"><span class="label-small">ALU · 3 capturas</span>
         <h4>Comparación con signo</h4><p>A = −5, B = 10, alu_ctrl = 0111. El resultado de slt es 1 y ZF vale 0.</p>
-<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="evidencias/capturas/alu-02.png" data-capture data-title="ALU · Vista 2"><img src="evidencias/miniaturas/alu-02.webp" loading="lazy" alt="">Vista 2</a> <a href="evidencias/capturas/alu-03.png" data-capture data-title="ALU · Vista 3"><img src="evidencias/miniaturas/alu-03.webp" loading="lazy" alt="">Vista 3</a></div></details>
+<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="alu-02.png" data-capture data-title="ALU · Vista 2"><img src="alu-02.webp" loading="lazy" alt="">Vista 2</a> <a href="alu-03.png" data-capture data-title="ALU · Vista 3"><img src="alu-03.webp" loading="lazy" alt="">Vista 3</a></div></details>
 </div></article>
 <article class="gallery-card" data-galeria="decode">
-        <a class="capture-thumb" href="evidencias/capturas/decode-01.png" data-capture data-title="Lectura y extensión">
-          <img src="evidencias/miniaturas/decode-01.webp" loading="lazy" alt="Captura ModelSim de Decode">
+        <a class="capture-thumb" href="decode-01.png" data-capture data-title="Lectura y extensión">
+          <img src="decode-01.webp" loading="lazy" alt="Captura ModelSim de Decode">
           <span>Ampliar captura</span>
         </a>
         <div class="gallery-copy"><span class="label-small">Decode · 3 capturas</span>
         <h4>Lectura y extensión</h4><p>El transcript muestra DR1 = 10 y el inmediato de ori extendido a 0x000080F0.</p>
-<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="evidencias/capturas/decode-02.png" data-capture data-title="Decode · Vista 2"><img src="evidencias/miniaturas/decode-02.webp" loading="lazy" alt="">Vista 2</a> <a href="evidencias/capturas/decode-03.png" data-capture data-title="Decode · Vista 3"><img src="evidencias/miniaturas/decode-03.webp" loading="lazy" alt="">Vista 3</a></div></details>
+<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="decode-02.png" data-capture data-title="Decode · Vista 2"><img src="decode-02.webp" loading="lazy" alt="">Vista 2</a> <a href="decode-03.png" data-capture data-title="Decode · Vista 3"><img src="decode-03.webp" loading="lazy" alt="">Vista 3</a></div></details>
 </div></article>
 <article class="gallery-card" data-galeria="execute">
-        <a class="capture-thumb" href="evidencias/capturas/execute-01.png" data-capture data-title="Operandos iguales en beq">
-          <img src="evidencias/miniaturas/execute-01.webp" loading="lazy" alt="Captura ModelSim de Execute">
+        <a class="capture-thumb" href="execute-01.png" data-capture data-title="Operandos iguales en beq">
+          <img src="execute-01.webp" loading="lazy" alt="Captura ModelSim de Execute">
           <span>Ampliar captura</span>
         </a>
         <div class="gallery-copy"><span class="label-small">Execute · 2 capturas</span>
         <h4>Operandos iguales en beq</h4><p>El resultado es 0, ZF vale 1 y la dirección candidata es 68 + (2 × 4) = 76.</p>
-<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="evidencias/capturas/execute-02.png" data-capture data-title="Execute · Vista 2"><img src="evidencias/miniaturas/execute-02.webp" loading="lazy" alt="">Vista 2</a></div></details>
+<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="execute-02.png" data-capture data-title="Execute · Vista 2"><img src="execute-02.webp" loading="lazy" alt="">Vista 2</a></div></details>
 </div></article>
 <article class="gallery-card" data-galeria="fetch">
-        <a class="capture-thumb" href="evidencias/capturas/fetch-01.png" data-capture data-title="Reset y avance del PC">
-          <img src="evidencias/miniaturas/fetch-01.webp" loading="lazy" alt="Captura ModelSim de Fetch">
+        <a class="capture-thumb" href="fetch-01.png" data-capture data-title="Reset y avance del PC">
+          <img src="fetch-01.webp" loading="lazy" alt="Captura ModelSim de Fetch">
           <span>Ampliar captura</span>
         </a>
         <div class="gallery-copy"><span class="label-small">Fetch · 2 capturas</span>
         <h4>Reset y avance del PC</h4><p>El transcript muestra PC 0 → 4 → 32. El caso que fuerza Jump aplica el selector a la palabra de PC 32. El j real está en la corrida integrada.</p>
-<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="evidencias/capturas/fetch-02.png" data-capture data-title="Fetch · Vista 2"><img src="evidencias/miniaturas/fetch-02.webp" loading="lazy" alt="">Vista 2</a></div></details>
+<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="fetch-02.png" data-capture data-title="Fetch · Vista 2"><img src="fetch-02.webp" loading="lazy" alt="">Vista 2</a></div></details>
 </div></article>
 <article class="gallery-card" data-galeria="memory">
-        <a class="capture-thumb" href="evidencias/capturas/memory-01.png" data-capture data-title="Escritura y lectura de RAM">
-          <img src="evidencias/miniaturas/memory-01.webp" loading="lazy" alt="Captura ModelSim de Memory">
+        <a class="capture-thumb" href="memory-01.png" data-capture data-title="Escritura y lectura de RAM">
+          <img src="memory-01.webp" loading="lazy" alt="Captura ModelSim de Memory">
           <span>Ampliar captura</span>
         </a>
         <div class="gallery-copy"><span class="label-small">Memory · 2 capturas</span>
         <h4>Escritura y lectura de RAM</h4><p>La prueba recupera 999 de RAM[3] (byte 12). Con Branch activo, pc_src_branch sigue el valor de ZF.</p>
-<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="evidencias/capturas/memory-02.png" data-capture data-title="Memory · Vista 2"><img src="evidencias/miniaturas/memory-02.webp" loading="lazy" alt="">Vista 2</a></div></details>
+<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="memory-02.png" data-capture data-title="Memory · Vista 2"><img src="memory-02.webp" loading="lazy" alt="">Vista 2</a></div></details>
 </div></article>
 <article class="gallery-card" data-galeria="writeback">
-        <a class="capture-thumb" href="evidencias/capturas/writeback-01.png" data-capture data-title="Selección del dato de retorno">
-          <img src="evidencias/miniaturas/writeback-01.webp" loading="lazy" alt="Captura ModelSim de Write-back">
+        <a class="capture-thumb" href="writeback-01.png" data-capture data-title="Selección del dato de retorno">
+          <img src="writeback-01.webp" loading="lazy" alt="Captura ModelSim de Write-back">
           <span>Ampliar captura</span>
         </a>
         <div class="gallery-copy"><span class="label-small">Write-back · 2 capturas</span>
         <h4>Selección del dato de retorno</h4><p>Con MemtoReg = 0 sale 25 desde la ALU. Con MemtoReg = 1 sale 100 desde la RAM.</p>
-<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="evidencias/capturas/writeback-02.png" data-capture data-title="Write-back · Vista 2"><img src="evidencias/miniaturas/writeback-02.webp" loading="lazy" alt="">Vista 2</a></div></details>
+<details><summary>Otras capturas de la prueba</summary><div class="capture-links"><a href="writeback-02.png" data-capture data-title="Write-back · Vista 2"><img src="writeback-02.webp" loading="lazy" alt="">Vista 2</a></div></details>
 </div></article>
 <article class="gallery-card" data-galeria="diagnostico">
-        <a class="capture-thumb" href="evidencias/capturas/diagnostico-01.png" data-capture data-title="Decode con entradas sin conectar">
-          <img src="evidencias/miniaturas/diagnostico-01.webp" loading="lazy" alt="Captura ModelSim de Diagnóstico">
+        <a class="capture-thumb" href="diagnostico-01.png" data-capture data-title="Decode con entradas sin conectar">
+          <img src="diagnostico-01.webp" loading="lazy" alt="Captura ModelSim de Diagnóstico">
           <span>Ampliar captura</span>
         </a>
         <div class="gallery-copy"><span class="label-small">Diagnóstico · 1 captura</span>
@@ -403,7 +403,7 @@
           <h2 id="problemas-titulo">Lo que tuvimos que revisar</h2>
         </div>
         <div class="problem-grid">
-          <article class="framed"><h3>Decode mostraba X y Z</h3><p>Al abrir <code>etapa_decode</code> directamente, sus entradas quedaron sin estímulo. Al correr <code>tb_etapa_decode</code>, se aplicaron el reloj, el reset y las instrucciones. La prueba pudo mostrar las lecturas y la extensión del inmediato.</p><a href="evidencias/capturas/diagnostico-01.png" data-capture data-title="Decode antes de conectar el testbench">Ver captura del diagnóstico</a></article>
+          <article class="framed"><h3>Decode mostraba X y Z</h3><p>Al abrir <code>etapa_decode</code> directamente, sus entradas quedaron sin estímulo. Al correr <code>tb_etapa_decode</code>, se aplicaron el reloj, el reset y las instrucciones. La prueba pudo mostrar las lecturas y la extensión del inmediato.</p><a href="diagnostico-01.png" data-capture data-title="Decode antes de conectar el testbench">Ver captura del diagnóstico</a></article>
           <article class="framed"><h3>La ROM y la RAM dependen de la ruta</h3><p><code>$readmemb</code> busca los archivos dentro de <code>mem/</code> usando el directorio actual. Abrimos la carpeta raíz del repositorio en ModelSim para que encuentre <code>programa.txt</code> y <code>datos_init.txt</code>.</p></article>
           <article class="framed"><h3>La pausa de ModelSim al final</h3><p><code>$stop</code> deja la simulación en pausa para revisar Wave y el Transcript. En el testbench integrado ocurre a 396 ns, después de ejecutar la última suma y mostrar el estado final.</p></article>
         </div>
